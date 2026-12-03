@@ -1,0 +1,52 @@
+
+name: Build LavaCan NeoForge
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Extract source ZIP
+        run: |
+          mkdir -p source
+          unzip -q LavaCan-1.21.1-NeoForge-GitHub.zip -d source
+
+      - name: Build mod
+        run: |
+          cd source
+          WRAPPER=$(find . -type f -name gradlew | head -n 1)
+          if [ -n "$WRAPPER" ]; then
+            cd "$(dirname "$WRAPPER")"
+            chmod +x gradlew
+            ./gradlew --no-daemon clean build
+          else
+            PROJECT=$(find . -type f \( -name build.gradle -o -name build.gradle.kts \) | head -n 1)
+            if [ -z "$PROJECT" ]; then
+              echo "Gradle project not found"
+              exit 1
+            fi
+            cd "$(dirname "$PROJECT")"
+            gradle --no-daemon clean build
+          fi
+
+      - name: Upload compiled mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: LavaCan-NeoForge-1.21.1
+          path: source/**/build/libs/*.jar
+          if-no-files-found: error

@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - lavacan-fire-fx
 
 permissions:
   contents: read
@@ -32,6 +33,11 @@ jobs:
           set -euo pipefail
           mkdir -p source
           unzip -q -o LavaCan-1.21.1-NeoForge-GitHub.zip -d source
+
+      - name: Apply LavaCan FX and Mixin build fixes
+        run: |
+          set -euo pipefail
+          cp -R .github/lavacan-overrides/. source/LavaCan-1.21.1-NeoForge/
 
       - name: Inspect Mixin sources and Gradle configuration
         run: |

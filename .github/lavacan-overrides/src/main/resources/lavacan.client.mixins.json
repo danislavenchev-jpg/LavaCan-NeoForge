@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tapm.lavacan.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "lavacan.refmap.json",
+  "client": [
+    "AbstractContainerScreenMixin",
+    "ContainerScreenAccessor",
+    "ParticleEngineAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

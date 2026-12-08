@@ -1,0 +1,1 @@
+Trigger GitHub Actions build for LavaCan NeoForge 1.21.1.

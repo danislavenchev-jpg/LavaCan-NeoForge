@@ -36,7 +36,10 @@ jobs:
       - name: Build mod
         run: |
           set -euo pipefail
-          PROJECT=$(find source -type f \\( -name build.gradle -o -name build.gradle.kts \\) -print -quit)
+          PROJECT=$(find source -type f -name build.gradle -print -quit)
+          if [ -z "$PROJECT" ]; then
+            PROJECT=$(find source -type f -name build.gradle.kts -print -quit)
+          fi
           if [ -z "$PROJECT" ]; then
             echo "ERROR: Gradle build file not found in source archive."
             exit 1

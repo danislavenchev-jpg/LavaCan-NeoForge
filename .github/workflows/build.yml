@@ -33,6 +33,17 @@ jobs:
           mkdir -p source
           unzip -q -o LavaCan-1.21.1-NeoForge-GitHub.zip -d source
 
+      - name: Inspect Mixin sources and Gradle configuration
+        run: |
+          echo "=== Gradle configuration ==="
+          find source -type f \( -name build.gradle -o -name build.gradle.kts -o -name gradle.properties \) -print
+          find source -type f \( -name build.gradle -o -name build.gradle.kts -o -name gradle.properties \) -exec sh -c 'echo "--- $1"; sed -n "1,240p" "$1"' _ {} \;
+          echo "=== Mixin source files ==="
+          find source -type f -name '*Mixin.java' -o -name '*Accessor.java' | while read f; do
+            echo "--- $f"
+            sed -n '1,200p' "$f"
+          done
+
       - name: Build mod
         run: |
           set -euo pipefail

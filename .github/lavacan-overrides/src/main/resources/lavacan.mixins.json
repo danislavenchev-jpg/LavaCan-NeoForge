@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tapm.lavacan.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "lavacan.refmap.json",
+  "mixins": [
+    "AbstractContainerMenuMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

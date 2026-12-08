@@ -1,1 +1,1 @@
-LavaCan NeoForge 1.21.1 build trigger check.
+Malformed accidental directory removed. Triggering a fresh LavaCan NeoForge 1.21.1 build.

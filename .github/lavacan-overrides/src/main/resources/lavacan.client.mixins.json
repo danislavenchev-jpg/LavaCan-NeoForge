@@ -6,7 +6,8 @@
   "refmap": "lavacan.refmap.json",
   "client": [
     "AbstractContainerScreenMixin",
-    "ContainerScreenAccessor"
+    "ContainerScreenAccessor",
+    "ParticleEngineAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

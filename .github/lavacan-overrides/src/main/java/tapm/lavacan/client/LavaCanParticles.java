@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
+import tapm.lavacan.client.mixin.ParticleEngineAccessor;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -87,12 +88,17 @@ public final class LavaCanParticles {
 
     private static void ensureSprites() {
         if (flameSprite != null && smokeSprites != null) return;
-        Minecraft minecraft = Minecraft.getInstance();
-        var particleAtlas = minecraft.getTextureAtlas(TextureAtlas.LOCATION_PARTICLES);
-        flameSprite = particleAtlas.apply(FLAME_ID);
+
+        // The particle atlas belongs to ParticleEngine, not ModelManager/AtlasSet.
+        // Querying Minecraft.getTextureAtlas(LOCATION_PARTICLES) returns no AtlasSet
+        // entry in 1.21.1 and crashes when the first inventory effect is rendered.
+        TextureAtlas particleAtlas = ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine)
+                .lavacan$getTextureAtlas();
+
+        flameSprite = particleAtlas.getSprite(FLAME_ID);
         smokeSprites = new TextureAtlasSprite[SMOKE_IDS.length];
         for (int i = 0; i < SMOKE_IDS.length; i++) {
-            smokeSprites[i] = particleAtlas.apply(SMOKE_IDS[i]);
+            smokeSprites[i] = particleAtlas.getSprite(SMOKE_IDS[i]);
         }
     }
 

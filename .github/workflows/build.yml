@@ -38,6 +38,8 @@ jobs:
           echo "=== Gradle configuration ==="
           find source -type f \( -name build.gradle -o -name build.gradle.kts -o -name gradle.properties \) -print
           find source -type f \( -name build.gradle -o -name build.gradle.kts -o -name gradle.properties \) -exec sh -c 'echo "--- $1"; sed -n "1,240p" "$1"' _ {} \;
+          echo "=== Mixin config files ==="
+          find source -type f -iname "*mixin*.json" -exec sh -c 'echo "--- $1"; cat "$1"' _ {} \;
           echo "=== Mixin source files ==="
           find source -type f -name '*Mixin.java' -o -name '*Accessor.java' | while read f; do
             echo "--- $f"
